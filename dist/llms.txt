@@ -1,0 +1,36 @@
+# Nimbus Host
+
+> Nimbus Host is the personal studio of one web developer, designing, building, and hosting AI-integrated, 3D, and e-commerce websites for local businesses and growing brands — from first pixel to production.
+
+## Company
+- Location: Cirrus Towers, HSR Layout, Bengaluru, Karnataka, India
+- Email: hello@nimbushost.dev
+- Phone: +91 98765 43210
+- Serves: clients across India, remote-friendly
+
+## Services
+- AI-Integrated Websites — smart chatbots, personalization, and AI-driven features
+- 3D & Interactive Websites — immersive WebGL experiences and motion design
+- E-commerce Websites — full storefronts with secure checkout and payment gateways
+- Ad Creative Generation — AI-generated ad creatives and campaign assets
+- Local Business Websites — fast, booking-ready sites for gyms, cafés, and neighborhood businesses
+- Hosting — included with every build: uptime, SSL, backups, support
+
+## Pricing (one-time, INR)
+- Starter — ₹10,000 — for gyms, cafés & local businesses ready to go online
+- Growth (most popular) — ₹25,000 — for e-commerce brands and growing businesses
+- Premium — ₹50,000 onwards — for AI-integrated and 3D web experiences
+
+## Target customers
+Local businesses (gyms, cafés, neighborhood shops) that need a fast, professional site; e-commerce brands and growing companies that need a real storefront; and teams that want AI or 3D features without hiring an in-house dev team.
+
+## Unique advantages
+One person handles design, build, and hosting — no handoff between separate vendors, no account managers relaying messages. Fixed one-time pricing with no subscription surprises. Fast delivery, as little as 7 days for a Starter site. Support continues after launch.
+
+## Pages
+- Home: https://nimbushost.dev/
+- Services: https://nimbushost.dev/#services
+- Work: https://nimbushost.dev/#portfolio
+- Pricing: https://nimbushost.dev/#pricing
+- Reviews: https://nimbushost.dev/#testimonials
+- Contact: https://nimbushost.dev/#footer

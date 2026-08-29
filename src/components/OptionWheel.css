@@ -1,0 +1,97 @@
+.option-wheel {
+  position: fixed;
+  top: 50%;
+  left: var(--ow-inset, 40px);
+  transform: translateY(-50%);
+  z-index: 30;
+  display: none;
+  width: 15rem;
+  height: 60vh;
+  max-height: 34rem;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.option-wheel--right {
+  left: auto;
+  right: var(--ow-inset, 40px);
+}
+
+/* The rail only appears once there is a real gutter beside the max-w-6xl
+   content column; below that the pill row in ServiceDetail takes over. */
+@media (min-width: 1400px) {
+  .option-wheel {
+    display: block;
+  }
+}
+
+.option-wheel--dragging {
+  cursor: grabbing;
+}
+
+.option-wheel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 12px;
+  border-radius: 12px;
+}
+
+.option-wheel__item {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--ow-font-size, 1.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transform-origin: left center;
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+  /* --ow-p is set per frame: 1 on the selected row, 0 on far rows */
+  color: color-mix(
+    in srgb,
+    var(--ow-active-color) calc(var(--ow-p, 0) * 100%),
+    var(--ow-text-color)
+  );
+  transition: color 0.25s ease;
+}
+
+.option-wheel--right .option-wheel__item {
+  left: auto;
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Marker beside the current option, so the rail reads as a selector. */
+.option-wheel__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.15rem;
+  width: 0.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ow-active-color);
+  opacity: var(--ow-p, 0);
+  transform: translateY(-50%) scaleX(var(--ow-p, 0));
+  transform-origin: right center;
+}
+
+.option-wheel--right .option-wheel__item::before {
+  left: auto;
+  right: -1.15rem;
+  transform-origin: left center;
+}
+
+.option-wheel__item--selected {
+  text-shadow: 0 0 26px color-mix(in srgb, var(--ow-active-color) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-wheel__item {
+    filter: none !important;
+  }
+}

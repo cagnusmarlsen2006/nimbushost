@@ -1,0 +1,465 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f7f5f2;
+  --color-background-soft: #efebe3;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-text-dim: #6b6862;
+  --color-primary: #7c3aed;
+  --color-primary-strong: #5b21b6;
+  --color-secondary: #ec4899;
+  --color-secondary-strong: #be185d;
+  --color-accent: #a3e635;
+  --color-accent-strong: #65a30d;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --shadow-glass: 0 8px 30px -6px rgba(17, 17, 17, 0.1), 0 2px 10px -4px rgba(17, 17, 17, 0.06);
+  --shadow-glass-strong: 0 16px 40px -8px rgba(17, 17, 17, 0.14), 0 2px 12px -4px rgba(17, 17, 17, 0.08);
+
+  --glass-fill: 65%;
+  --glass-fill-strong: 80%;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #000000;
+  --color-background-soft: #0a0a0a;
+  --color-surface: #f7f5f2;
+  --color-text: #f7f5f2;
+  --color-text-dim: #a19e93;
+  --color-primary: #8b5cf6;
+  --color-primary-strong: #a78bfa;
+  --color-secondary: #ec4899;
+  --color-secondary-strong: #f472b6;
+  --color-accent: #a3e635;
+  --color-accent-strong: #bef264;
+
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --shadow-glass-strong: 0 16px 48px 0 rgba(0, 0, 0, 0.55);
+
+  --glass-fill: 7%;
+  --glass-fill-strong: 11%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  color: var(--color-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text) 18%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+
+.site-nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: 3000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px 32px;
+  border-radius: 0px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+  transition:
+    left 0.45s ease,
+    right 0.45s ease,
+    top 0.45s ease,
+    max-width 0.45s ease,
+    padding 0.45s ease,
+    border-radius 0.45s ease,
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    backdrop-filter 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.site-nav.scrolled {
+  top: 14px;
+  left: 5%;
+  right: 5%;
+  max-width: 1100px;
+  padding: 10px 24px;
+  border-radius: 20px;
+  background-color: color-mix(in srgb, var(--color-surface) var(--glass-fill-strong), transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glass-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in srgb, var(--color-surface) var(--glass-fill), transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-glass);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+  .glass-strong {
+    background: color-mix(in srgb, var(--color-surface) var(--glass-fill-strong), transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: var(--shadow-glass-strong);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .spotlight {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    background: radial-gradient(
+      280px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-primary) 16%, transparent),
+      transparent 70%
+    );
+  }
+  .group:hover .spotlight {
+    opacity: 1;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+    opacity: 0.05;
+  }
+  .animate-marquee {
+    animation: marquee 26s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .corner-frame {
+    position: relative;
+  }
+  .corner-frame::before,
+  .corner-frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .corner-frame::before {
+    top: -1px;
+    left: -1px;
+    /* Colors are named explicitly — a bare `2px solid` shorthand would reset
+       these edges back to currentColor and render the brackets white. */
+    border-top: 2px solid var(--color-primary);
+    border-left: 2px solid var(--color-primary);
+    transform: translate(4px, 4px);
+  }
+  .corner-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--color-primary);
+    border-right: 2px solid var(--color-primary);
+    transform: translate(-4px, -4px);
+  }
+  .corner-frame:hover::before,
+  .corner-frame:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* DepthCarousel. The component writes transform/opacity/filter inline on every
+   frame, so this file only sets up the 3D context and the chrome. Cards are
+   absolutely centred because the inline transform starts with translate(-50%,-50%). */
+.depth-carousel {
+  position: relative;
+  width: 100%;
+  perspective: var(--dc-perspective, 1400px);
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+
+.depth-carousel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.depth-carousel__stage {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--color-background-soft);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.65);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.depth-carousel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.depth-carousel__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cards climb to a z-index near 2000, so the chrome has to sit above that. */
+.depth-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3000;
+  display: flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-surface) var(--glass-fill-strong), transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.depth-carousel__arrow:hover {
+  color: var(--color-primary);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.depth-carousel__arrow--prev {
+  left: 0;
+}
+.depth-carousel__arrow--next {
+  right: 0;
+}
+
+.depth-carousel__dots {
+  position: relative;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.depth-carousel__dot {
+  height: 6px;
+  width: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 25%, transparent);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.depth-carousel__dot.is-active {
+  width: 24px;
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel__arrow,
+  .depth-carousel__dot {
+    transition: none;
+  }
+}
+
+/* TargetCursor — the resting corner offsets below are in px and must match the
+   positions the component tweens back to on mouse-leave (cornerSize 12), so
+   GSAP reads them straight into its own x/y rather than fighting them. */
+.target-cursor-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.target-cursor-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.target-cursor-corner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid currentColor;
+  will-change: transform;
+}
+
+.target-cursor-corner.corner-tl {
+  border-right: none;
+  border-bottom: none;
+  transform: translate(-18px, -18px);
+}
+.target-cursor-corner.corner-tr {
+  border-left: none;
+  border-bottom: none;
+  transform: translate(6px, -18px);
+}
+.target-cursor-corner.corner-br {
+  border-left: none;
+  border-top: none;
+  transform: translate(6px, 6px);
+}
+.target-cursor-corner.corner-bl {
+  border-right: none;
+  border-top: none;
+  transform: translate(-18px, 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-cursor-wrapper {
+    display: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes star-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  body,
+  .glass,
+  .glass-strong {
+    transition: none;
+  }
+}
+
+/* 3D cube on the 3D Websites service page */
+.cube-3d {
+  transform-style: preserve-3d;
+  animation: cube-spin 20s linear infinite;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 60%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+  box-shadow:
+    inset 0 0 30px -8px color-mix(in srgb, var(--color-primary) 70%, transparent),
+    0 0 18px -6px color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-3d {
+    animation: none;
+    transform: rotateX(-24deg) rotateY(-32deg);
+  }
+}

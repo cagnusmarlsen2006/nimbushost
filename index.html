@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Nimbus Host is the personal studio of a web developer in Bengaluru, India designing, building, and hosting AI-integrated, 3D, and e-commerce websites for local businesses and growing brands. Plans start at ₹10,000."
+    />
+    <link rel="canonical" href="https://nimbushost.dev/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nimbus Host" />
+    <meta property="og:title" content="Nimbus Host — Websites, reimagined" />
+    <meta
+      property="og:description"
+      content="AI-integrated, 3D, and e-commerce websites — designed, built, and hosted by one developer. Plans start at ₹10,000."
+    />
+    <meta property="og:url" content="https://nimbushost.dev/" />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nimbus Host — Websites, reimagined" />
+    <meta
+      name="twitter:description"
+      content="AI-integrated, 3D, and e-commerce websites — designed, built, and hosted by one developer. Plans start at ₹10,000."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://picsum.photos" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <title>Nimbus Host — Websites, built without the headache</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://nimbushost.dev/#organization",
+            "name": "Nimbus Host",
+            "url": "https://nimbushost.dev/",
+            "description": "Nimbus Host is the work of one web developer designing, building, and hosting AI-integrated, 3D, and e-commerce websites for local businesses and growing brands — from first pixel to production.",
+            "email": "hello@nimbushost.dev",
+            "telephone": "+91-98765-43210",
+            "priceRange": "₹10,000 - ₹50,000+",
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Cirrus Towers, HSR Layout",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "addressCountry": "IN"
+            },
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "name": "Starter Website",
+                "price": "10000",
+                "priceCurrency": "INR",
+                "description": "Up to 5 pages, mobile-first responsive design, basic SEO, contact and booking forms. For gyms, cafés and local businesses."
+              },
+              {
+                "@type": "Offer",
+                "name": "Growth Website",
+                "price": "25000",
+                "priceCurrency": "INR",
+                "description": "E-commerce and payment integration, custom UI design, SEO and performance tuning. For e-commerce brands and growing businesses."
+              },
+              {
+                "@type": "Offer",
+                "name": "Premium Website",
+                "price": "50000",
+                "priceCurrency": "INR",
+                "description": "AI chatbot and personalization, 3D and interactive elements, ad creative generation, direct access throughout the project. For AI-integrated and 3D web experiences."
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Website Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Integrated Websites", "description": "Smart chatbots, personalization, and AI-driven features built into your site from day one." } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "3D & Interactive Websites", "description": "Immersive WebGL experiences and motion design." } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Websites", "description": "Full storefronts with secure checkout, inventory, and payment gateways." } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ad Creative Generation", "description": "AI-generated ad creatives and campaign assets tailored to your brand and audience." } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Local Business Websites", "description": "Fast, booking-ready sites for gyms, cafés, and neighborhood businesses." } }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://nimbushost.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does Nimbus Host actually do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I design, build, and host modern websites — from AI-integrated features and 3D/interactive experiences to full e-commerce stores and fast sites for local businesses. I handle the whole journey myself, from first pixel to production hosting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What services do you offer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "AI-Integrated Websites, 3D & Interactive Websites, E-commerce Websites, Ad Creative Generation, and Local Business Websites for gyms, cafés, and neighborhood businesses — plus the hosting infrastructure to run all of them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are you located?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I'm based in Bengaluru, India, and work with clients across the country and beyond — most of the process happens remotely over call and email, so location is rarely a blocker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a website cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Projects start at ₹10,000 for a local-business site. Growth (e-commerce, custom UI) starts at ₹25,000, and Premium (AI-integrated or 3D experiences) starts at ₹50,000."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who is Nimbus Host for?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Local businesses like gyms and cafés who need a fast, professional site; e-commerce brands and growing companies that need a real storefront; and teams that want AI or 3D features without hiring an in-house dev team."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What makes you different from other agencies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It's just me — no design shop handing you off to a separate hosting company, no account manager relaying messages. Fixed one-time pricing, fast delivery, and direct access to the person actually building your site."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you host the website after you build it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes — hosting is included. I handle uptime, SSL, backups, and support so you don't need a separate hosting provider."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get started?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reach out via the contact details in the footer or hit \"Get Started\" on the site. I'll scope your project, confirm pricing, and typically kick off within a few days."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
